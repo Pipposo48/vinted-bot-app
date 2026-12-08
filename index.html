@@ -197,9 +197,11 @@ function pageAcq(){
   ${group("Limiti", [stepper("acq.max_item_price", "Prezzo ad articolo"), stepper("acq.max_extra", "Spese in più", "Spedizione e protezione"),
     stepper("acq.max_per_day", "Acquisti al giorno"), stepper("acq.max_spend_per_day", "Spesa al giorno")], "Valgono anche per il pulsante Compra.")}
   <div class="head">Spedizione</div><div class="group"><div class="seg" role="group" aria-label="Spedizione">
-    ${["veloce","economica"].map(o => `<button data-seg="acq.spedizione" data-val="${o}" aria-pressed="${cur["acq.spedizione"] === o}">${o === "veloce" ? "Veloce" : "Più economica"}</button>`).join("")}
+    ${[["economica","Economica"],["veloce","Veloce"],["lampo","Lampo"]].map(([o, l]) => `<button data-seg="acq.spedizione" data-val="${o}" aria-pressed="${cur["acq.spedizione"] === o}">${l}</button>`).join("")}
   </div></div>
-  <div class="foot">${cur["acq.spedizione"] === "veloce" ? "Tiene il punto di ritiro già scelto: arriva a «Paga» prima." : "Cerca il punto di ritiro più economico: qualche secondo in più a ogni acquisto."}</div>
+  <div class="foot">${{economica: "Cerca sempre il punto di ritiro più economico: qualche secondo in più a ogni acquisto.",
+    veloce: "Tiene il punto di ritiro già scelto. Se manca, sceglie il più economico (4-9 secondi in più).",
+    lampo: "Tiene il punto di ritiro già scelto. Se manca, consegna a casa: circa 3 secondi, qualche euro in più."}[cur["acq.spedizione"]] || ""}</div>
   ${group("Barbour cerata", [stepper("bb.max_price", "Prezzo massimo")].concat(models), "Spunta i modelli da comprare in automatico. Serve almeno un modello.")}`;
 }
 function pageMsg(){
